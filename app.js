@@ -46,6 +46,17 @@ const bookingForm = document.querySelector("#booking-form");
 const schoolType = document.querySelector("#school-type");
 const schoolLevel = document.querySelector("#school-level");
 const schoolSubject = document.querySelector("#school-subject");
+const reviewTrack = document.querySelector(".review-track");
+
+if (reviewTrack) {
+  const reviews = [...reviewTrack.children];
+  reviews.forEach(review => {
+    const duplicate = review.cloneNode(true);
+    duplicate.setAttribute("aria-hidden", "true");
+    reviewTrack.append(duplicate);
+  });
+  reviewTrack.style.setProperty("--review-shift", `${reviewTrack.children[reviews.length].offsetLeft}px`);
+}
 
 const educationOptions = {
   "Middelbare school": {

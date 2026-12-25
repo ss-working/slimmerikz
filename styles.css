@@ -171,7 +171,7 @@ legend { width: 100%; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
 .about-copy blockquote::after { content: close-quote; }
 
 .review-strip {
-  height: 176px;
+  height: 212px;
   overflow: hidden;
   background: #eaf4fb;
   border-top: 1px solid #d2e3f1;
@@ -187,12 +187,14 @@ legend { width: 100%; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
   width: max-content;
   display: flex;
   gap: 16px;
-  animation: reviewMarquee 28s linear infinite;
+  animation: reviewMarquee 80s linear infinite;
   padding: 18px 0;
 }
+.review-strip:hover .review-track { animation-play-state: paused; }
 .review-track article {
   width: 320px;
-  height: 120px;
+  height: 160px;
+  flex: 0 0 320px;
   background: white;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -200,10 +202,14 @@ legend { width: 100%; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
   box-shadow: 0 10px 24px rgba(31, 78, 115, .06);
 }
 .review-track .stars { color: #f2b84b; font-size: 12px; letter-spacing: 2px; }
-.review-track p { height: 48px; margin: 8px 0 5px; font-size: 13px; line-height: 1.45; }
+.review-track p { height: 76px; overflow: hidden; margin: 8px 0 5px; font-size: 13px; line-height: 1.45; }
 .review-track strong { color: var(--green); font-size: 11px; }
 @keyframes reviewMarquee {
-  to { transform: translateX(-672px); }
+  to { transform: translateX(calc(0px - var(--review-shift))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-strip { overflow-x: auto; }
+  .review-track { animation: none; }
 }
 
 .cta-section { background: var(--green); color: white; }
