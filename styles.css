@@ -62,9 +62,9 @@ a { color: inherit; text-decoration: none; }
 .card-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
 .status-dot { color: var(--muted); font-weight: 500; }
 .status-dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5ab2ed; margin-right: 6px; }
-.progress-ring { width: 175px; height: 175px; border-radius: 50%; margin: 30px auto 18px; display: grid; place-items: center; background: conic-gradient(var(--lime) 0 87%, #edf0e9 87% 100%); }
+.progress-ring { width: 175px; height: 175px; border-radius: 50%; margin: 30px auto 18px; display: grid; place-items: center; background: conic-gradient(var(--lime) 0 97.4%, #edf0e9 97.4% 100%); }
 .ring-inner { width: 138px; height: 138px; border-radius: 50%; background: white; display: grid; place-content: center; text-align: center; }
-.ring-inner strong { font-size: 38px; line-height: 1; }
+.ring-inner strong { font-size: 31px; line-height: 1; letter-spacing: -1.5px; white-space: nowrap; }
 .ring-inner span { color: var(--muted); font-size: 12px; margin-top: 6px; }
 .mini-chart { height: 58px; display: flex; align-items: end; gap: 8px; }
 .mini-chart span { flex: 1; border-radius: 3px 3px 0 0; background: #bcd8ee; }
