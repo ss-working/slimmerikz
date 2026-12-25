@@ -1,0 +1,287 @@
+const STORAGE = {
+  slots: "slimmerikz-slots",
+  bookings: "slimmerikz-bookings",
+  pin: "slimmerikz-admin-pin"
+};
+
+const defaults = [
+  ["09:00", "10:30", "13:00", "15:30", "17:00"],
+  ["09:30", "11:00", "14:00", "16:00", "18:00"]
+];
+
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+
+function write(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function setupSlots() {
+  let slots = read(STORAGE.slots, null);
+  if (!slots) {
+    slots = [];
+    for (let i = 1; i <= 14; i++) {
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() + i);
+      if (date.getDay() === 0) continue;
+      const times = defaults[i % 2];
+      times.forEach(time => slots.push({ id: `${date.toISOString().slice(0, 10)}-${time}`, date: date.toISOString().slice(0, 10), time }));
+    }
+    write(STORAGE.slots, slots);
+  }
+  return slots;
+}
+
+let slots = setupSlots();
+let bookings = read(STORAGE.bookings, []);
+let selectedDate = "";
+
+const dateOptions = document.querySelector("#date-options");
+const timeOptions = document.querySelector("#time-options");
+const bookingForm = document.querySelector("#booking-form");
+
+function formatDate(dateString) {
+  const date = new Date(`${dateString}T12:00:00`);
+  return new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short" }).format(date);
+}
+
+function renderDates() {
+  const dates = [...new Set(slots.map(slot => slot.date))].sort();
+  dateOptions.innerHTML = "";
+  if (!dates.length) {
+    dateOptions.innerHTML = '<p class="empty-state">Er zijn nog geen beschikbare dagen.</p>';
+    timeOptions.innerHTML = "";
+    return;
+  }
+  selectedDate = dates.includes(selectedDate) ? selectedDate : dates[0];
+  dates.slice(0, 5).forEach((date, index) => {
+    const [weekday, rest] = formatDate(date).split(/(?= \d)/);
+    dateOptions.insertAdjacentHTML("beforeend", `
+      <input id="date-${index}" type="radio" name="date" value="${date}" ${date === selectedDate ? "checked" : ""}>
+      <label for="date-${index}">
+        <span><small>${weekday}</small>${rest}</span>
+      </label>
+    `);
+  });
+  renderTimes();
+}
+
+function renderTimes() {
+  const used = new Set(bookings.filter(item => item.status !== "geannuleerd").map(item => `${item.date}-${item.time}`));
+  const available = slots.filter(slot => slot.date === selectedDate);
+  timeOptions.innerHTML = "";
+  if (!available.length) {
+    timeOptions.innerHTML = '<p class="empty-state">Geen tijden op deze dag.</p>';
+    return;
+  }
+  available.forEach((slot, index) => {
+    const booked = used.has(`${slot.date}-${slot.time}`);
+    timeOptions.insertAdjacentHTML("beforeend", `
+      <input id="time-${index}" type="radio" name="time" value="${slot.time}" ${index === 0 && !booked ? "checked" : ""} ${booked ? "disabled" : ""}>
+      <label class="${booked ? "booked" : ""}" for="time-${index}">${slot.time}</label>
+    `);
+  });
+}
+
+dateOptions.addEventListener("change", event => {
+  selectedDate = event.target.value;
+  renderTimes();
+});
+
+document.querySelectorAll("[data-subject]").forEach(link => {
+  link.addEventListener("click", () => {
+    const radio = document.querySelector(`input[name="subject"][value="${link.dataset.subject}"]`);
+    if (radio) radio.checked = true;
+  });
+});
+
+bookingForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(bookingForm);
+  const time = data.get("time");
+  if (!time) return;
+  const used = bookings.some(item => item.status !== "geannuleerd" && item.date === selectedDate && item.time === time);
+  if (used) {
+    alert("Dit tijdstip is zojuist geboekt. Kies een ander moment.");
+    renderTimes();
+    return;
+  }
+  const booking = {
+    id: crypto.randomUUID(),
+    subject: data.get("subject"),
+    date: selectedDate,
+    time,
+    name: data.get("name"),
+    email: data.get("email"),
+    status: "nieuw",
+    createdAt: new Date().toISOString()
+  };
+  bookings.unshift(booking);
+  write(STORAGE.bookings, bookings);
+  bookingForm.hidden = true;
+  const success = document.querySelector("#booking-success");
+  success.hidden = false;
+  document.querySelector("#success-detail").textContent =
+    `${booking.subject} op ${formatDate(booking.date)} om ${booking.time}. Je afspraak wordt nu in het beheer overzicht opgeslagen.`;
+  renderAdmin();
+});
+
+document.querySelector("#new-booking").addEventListener("click", () => {
+  bookingForm.reset();
+  bookingForm.hidden = false;
+  document.querySelector("#booking-success").hidden = true;
+  renderDates();
+});
+
+const menuButton = document.querySelector(".menu-button");
+const navLinks = document.querySelector("#nav-links");
+menuButton.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+const dialog = document.querySelector("#admin-dialog");
+const loginSection = document.querySelector("#admin-login");
+const panelSection = document.querySelector("#admin-panel");
+
+document.querySelector("#open-admin").addEventListener("click", () => {
+  dialog.showModal();
+  const pin = localStorage.getItem(STORAGE.pin);
+  document.querySelector("#admin-message").textContent = pin
+    ? ""
+    : "Eerste keer: kies zelf een pincode van minimaal 4 cijfers.";
+});
+document.querySelector("#close-admin").addEventListener("click", () => dialog.close());
+
+document.querySelector("#login-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const pin = document.querySelector("#admin-pin").value.trim();
+  const saved = localStorage.getItem(STORAGE.pin);
+  if (!saved) {
+    if (!/^\d{4,12}$/.test(pin)) {
+      document.querySelector("#admin-message").textContent = "Gebruik alleen cijfers, minimaal 4.";
+      return;
+    }
+    localStorage.setItem(STORAGE.pin, pin);
+  } else if (pin !== saved) {
+    document.querySelector("#admin-message").textContent = "Pincode niet juist.";
+    return;
+  }
+  loginSection.hidden = true;
+  panelSection.hidden = false;
+  document.querySelector("#admin-pin").value = "";
+  renderAdmin();
+});
+
+document.querySelector("#admin-lock").addEventListener("click", () => {
+  panelSection.hidden = true;
+  loginSection.hidden = false;
+  document.querySelector("#admin-message").textContent = "";
+});
+
+document.querySelectorAll("[data-admin-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-admin-tab]").forEach(tab => tab.classList.remove("active"));
+    button.classList.add("active");
+    document.querySelector("#admin-bookings").hidden = button.dataset.adminTab !== "bookings";
+    document.querySelector("#admin-slots").hidden = button.dataset.adminTab !== "slots";
+  });
+});
+
+function renderAdmin() {
+  const container = document.querySelector("#admin-bookings");
+  container.innerHTML = "";
+  document.querySelector("#booking-count").textContent = bookings.filter(item => item.status !== "geannuleerd").length;
+  document.querySelector("#slot-count").textContent = slots.length;
+  if (!bookings.length) {
+    container.innerHTML = '<div class="empty-state">Nog geen afspraken.</div>';
+  } else {
+    bookings.forEach(item => {
+      container.insertAdjacentHTML("beforeend", `
+        <div class="booking-row">
+          <div>
+            <strong>${escapeHtml(item.name)} · ${escapeHtml(item.subject)}</strong>
+            <p>${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · ${item.status}</p>
+          </div>
+          <div class="row-actions">
+            ${item.status !== "geannuleerd" ? `<button type="button" data-cancel="${item.id}">Annuleren</button>` : ""}
+            ${item.status === "nieuw" ? `<button type="button" data-confirm="${item.id}">Bevestigen</button>` : ""}
+          </div>
+        </div>
+      `);
+    });
+  }
+  renderSlotAdmin();
+}
+
+function renderSlotAdmin() {
+  const list = document.querySelector("#slot-list");
+  list.innerHTML = "";
+  if (!slots.length) {
+    list.innerHTML = '<div class="empty-state">Geen beschikbare tijden ingesteld.</div>';
+  } else {
+    [...slots].sort((a,b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)).forEach(slot => {
+      list.insertAdjacentHTML("beforeend", `
+        <div class="slot-row">
+          <div><strong>${formatDate(slot.date)}</strong><p>${slot.time}</p></div>
+          <div class="row-actions"><button type="button" data-delete-slot="${slot.id}">Verwijderen</button></div>
+        </div>
+      `);
+    });
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
+}
+
+document.querySelector("#admin-bookings").addEventListener("click", event => {
+  const confirmId = event.target.dataset.confirm;
+  const cancelId = event.target.dataset.cancel;
+  if (confirmId) {
+    const item = bookings.find(booking => booking.id === confirmId);
+    if (item) item.status = "bevestigd";
+  }
+  if (cancelId) {
+    const item = bookings.find(booking => booking.id === cancelId);
+    if (item) item.status = "geannuleerd";
+  }
+  if (confirmId || cancelId) {
+    write(STORAGE.bookings, bookings);
+    renderDates();
+    renderAdmin();
+  }
+});
+
+document.querySelector("#slot-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const date = document.querySelector("#slot-date").value;
+  const time = document.querySelector("#slot-time").value;
+  if (!date || !time) return;
+  const id = `${date}-${time}`;
+  if (!slots.some(slot => slot.id === id)) slots.push({ id, date, time });
+  write(STORAGE.slots, slots);
+  event.target.reset();
+  renderDates();
+  renderAdmin();
+});
+
+document.querySelector("#slot-list").addEventListener("click", event => {
+  const id = event.target.dataset.deleteSlot;
+  if (!id) return;
+  slots = slots.filter(slot => slot.id !== id);
+  write(STORAGE.slots, slots);
+  renderDates();
+  renderAdmin();
+});
+
+renderDates();
