@@ -166,7 +166,9 @@ legend { width: 100%; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
 .portrait-badge { position: absolute; right: 20px; bottom: 22px; background: var(--lime); border-radius: 7px; padding: 12px 14px; font-size: 12px; font-weight: 800; transform: rotate(-2deg); }
 .about-copy h2 { max-width: 560px; }
 .about-copy > p { color: var(--muted); line-height: 1.75; }
-.about-copy blockquote { margin: 28px 0; border-left: 3px solid var(--orange); padding-left: 18px; font-size: 20px; line-height: 1.5; }
+.about-copy blockquote { margin: 28px 0; border-left: 3px solid var(--orange); padding-left: 18px; color: var(--green); font-size: 20px; font-style: italic; line-height: 1.5; quotes: "“" "”"; }
+.about-copy blockquote::before { content: open-quote; }
+.about-copy blockquote::after { content: close-quote; }
 
 .review-strip {
   height: 176px;
