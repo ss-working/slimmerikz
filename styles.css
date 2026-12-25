@@ -157,6 +157,42 @@ legend { width: 100%; font-family: "Manrope"; font-size: 14px; font-weight: 800;
 .about-copy > p { color: var(--muted); line-height: 1.75; }
 .about-copy blockquote { margin: 28px 0; border-left: 3px solid var(--orange); padding-left: 18px; font-family: "Manrope"; font-size: 20px; }
 
+.review-strip {
+  height: 176px;
+  overflow: hidden;
+  background: #eaf4fb;
+  border-top: 1px solid #d2e3f1;
+  border-bottom: 1px solid #d2e3f1;
+  display: flex;
+  align-items: center;
+  transform: skewY(-2deg);
+  margin: -10px 0;
+  position: relative;
+  z-index: 3;
+}
+.review-track {
+  width: max-content;
+  display: flex;
+  gap: 16px;
+  animation: reviewMarquee 28s linear infinite;
+  padding: 18px 0;
+}
+.review-track article {
+  width: 320px;
+  height: 120px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px rgba(31, 78, 115, .06);
+}
+.review-track .stars { color: #f2b84b; font-size: 12px; letter-spacing: 2px; }
+.review-track p { height: 48px; margin: 8px 0 5px; font-size: 13px; line-height: 1.45; }
+.review-track strong { color: var(--green); font-size: 11px; }
+@keyframes reviewMarquee {
+  to { transform: translateX(-672px); }
+}
+
 .cta-section { background: var(--green); color: white; }
 .cta-inner { min-height: 260px; display: flex; align-items: center; justify-content: space-between; }
 .cta-inner p { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }

@@ -1,7 +1,8 @@
 const STORAGE = {
   slots: "slimmerikz-slots",
   bookings: "slimmerikz-bookings",
-  pin: "slimmerikz-admin-pin"
+  username: "slimmerikz-admin-username",
+  password: "slimmerikz-admin-password"
 };
 
 const defaults = [
@@ -155,30 +156,41 @@ const panelSection = document.querySelector("#admin-panel");
 
 document.querySelector("#open-admin").addEventListener("click", () => {
   dialog.showModal();
-  const pin = localStorage.getItem(STORAGE.pin);
-  document.querySelector("#admin-message").textContent = pin
-    ? ""
-    : "Eerste keer: kies zelf een pincode van minimaal 4 cijfers.";
+  const passwordSaved = localStorage.getItem(STORAGE.password);
+  document.querySelector("#confirm-password-wrap").hidden = Boolean(passwordSaved);
+  document.querySelector("#admin-password-confirm").required = !passwordSaved;
+  document.querySelector("#login-button").textContent = passwordSaved ? "Inloggen" : "Beveiligd account aanmaken";
+  document.querySelector("#admin-message").textContent = "";
 });
 document.querySelector("#close-admin").addEventListener("click", () => dialog.close());
 
 document.querySelector("#login-form").addEventListener("submit", event => {
   event.preventDefault();
-  const pin = document.querySelector("#admin-pin").value.trim();
-  const saved = localStorage.getItem(STORAGE.pin);
-  if (!saved) {
-    if (!/^\d{4,12}$/.test(pin)) {
-      document.querySelector("#admin-message").textContent = "Gebruik alleen cijfers, minimaal 4.";
+  const username = document.querySelector("#admin-username").value.trim();
+  const password = document.querySelector("#admin-password").value;
+  const passwordSaved = localStorage.getItem(STORAGE.password);
+
+  if (username !== "ss") {
+    document.querySelector("#admin-message").textContent = "Gebruikersnaam niet juist.";
+    return;
+  }
+
+  if (!passwordSaved) {
+    const confirmation = document.querySelector("#admin-password-confirm").value;
+    if (password !== confirmation) {
+      document.querySelector("#admin-message").textContent = "De wachtwoorden komen niet overeen.";
       return;
     }
-    localStorage.setItem(STORAGE.pin, pin);
-  } else if (pin !== saved) {
-    document.querySelector("#admin-message").textContent = "Pincode niet juist.";
+    localStorage.setItem(STORAGE.username, username);
+    localStorage.setItem(STORAGE.password, password);
+  } else if (password !== passwordSaved) {
+    document.querySelector("#admin-message").textContent = "Wachtwoord niet juist.";
     return;
   }
   loginSection.hidden = true;
   panelSection.hidden = false;
-  document.querySelector("#admin-pin").value = "";
+  document.querySelector("#admin-password").value = "";
+  document.querySelector("#admin-password-confirm").value = "";
   renderAdmin();
 });
 
@@ -192,6 +204,7 @@ document.querySelectorAll("[data-admin-tab]").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-admin-tab]").forEach(tab => tab.classList.remove("active"));
     button.classList.add("active");
+    document.querySelector("#admin-inbox").hidden = button.dataset.adminTab !== "inbox";
     document.querySelector("#admin-bookings").hidden = button.dataset.adminTab !== "bookings";
     document.querySelector("#admin-slots").hidden = button.dataset.adminTab !== "slots";
   });
@@ -199,9 +212,30 @@ document.querySelectorAll("[data-admin-tab]").forEach(button => {
 
 function renderAdmin() {
   const container = document.querySelector("#admin-bookings");
+  const inbox = document.querySelector("#admin-inbox");
   container.innerHTML = "";
+  inbox.innerHTML = "";
   document.querySelector("#booking-count").textContent = bookings.filter(item => item.status !== "geannuleerd").length;
-  document.querySelector("#slot-count").textContent = slots.length;
+  document.querySelector("#inbox-count").textContent = bookings.filter(item => item.status === "nieuw").length;
+  const inboxItems = bookings.filter(item => item.status === "nieuw");
+  if (!inboxItems.length) {
+    inbox.innerHTML = '<div class="empty-state">Je inbox is leeg. Nieuwe aanmeldingen verschijnen hier.</div>';
+  } else {
+    inboxItems.forEach(item => {
+      inbox.insertAdjacentHTML("beforeend", `
+        <div class="booking-row">
+          <div>
+            <strong>${escapeHtml(item.name)} · ${escapeHtml(item.subject)}</strong>
+            <p>${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · nieuwe aanvraag</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" data-confirm="${item.id}">Bevestigen</button>
+            <button type="button" data-cancel="${item.id}">Annuleren</button>
+          </div>
+        </div>
+      `);
+    });
+  }
   if (!bookings.length) {
     container.innerHTML = '<div class="empty-state">Nog geen afspraken.</div>';
   } else {
@@ -244,7 +278,7 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
 }
 
-document.querySelector("#admin-bookings").addEventListener("click", event => {
+function handleAdminBookingAction(event) {
   const confirmId = event.target.dataset.confirm;
   const cancelId = event.target.dataset.cancel;
   if (confirmId) {
@@ -260,7 +294,10 @@ document.querySelector("#admin-bookings").addEventListener("click", event => {
     renderDates();
     renderAdmin();
   }
-});
+}
+
+document.querySelector("#admin-bookings").addEventListener("click", handleAdminBookingAction);
+document.querySelector("#admin-inbox").addEventListener("click", handleAdminBookingAction);
 
 document.querySelector("#slot-form").addEventListener("submit", event => {
   event.preventDefault();

@@ -197,6 +197,17 @@
         </div>
       </section>
 
+      <section class="review-strip" aria-label="Ervaringen van leerlingen">
+        <div class="review-track">
+          <article><div class="stars">★★★★★</div><p>“De uitleg is duidelijk en ik durf nu veel zelfverzekerder vragen te stellen.”</p><strong>Leerling Wiskunde</strong></article>
+          <article><div class="stars">★★★★★</div><p>“Door de gerichte oefening had ik eindelijk overzicht voor mijn proefwerk.”</p><strong>Leerling Nederlands</strong></article>
+          <article><div class="stars">★★★★★</div><p>“Iedere les heeft een duidelijk doel en ik merk meteen vooruitgang.”</p><strong>Leerling Engels</strong></article>
+          <article><div class="stars">★★★★★</div><p>“Rustig, persoonlijk en tot het echt lukt. Uitstekend geholpen met rekenen.”</p><strong>Leerling onderbouw</strong></article>
+          <article aria-hidden="true"><div class="stars">★★★★★</div><p>“De uitleg is duidelijk en ik durf nu veel zelfverzekerder vragen te stellen.”</p><strong>Leerling Wiskunde</strong></article>
+          <article aria-hidden="true"><div class="stars">★★★★★</div><p>“Door de gerichte oefening had ik eindelijk overzicht voor mijn proefwerk.”</p><strong>Leerling Nederlands</strong></article>
+        </div>
+      </section>
+
       <section class="cta-section">
         <div class="container cta-inner">
           <div>
@@ -237,10 +248,16 @@
       <section class="admin-login" id="admin-login">
         <p class="eyebrow dark"><span></span> Beheer</p>
         <h2>Admin login</h2>
-        <p>Stel een lokale beheerpincode in voor deze browser. Deze demo is niet geschikt voor publieke beveiligde gegevens.</p>
+        <p id="login-help">Inloggen met gebruikersnaam <strong>ss</strong>. De eerste keer stel je in deze browser een demo-wachtwoord in.</p>
         <form id="login-form">
-          <label>Pincode
-            <input type="password" id="admin-pin" inputmode="numeric" minlength="4" maxlength="12" required />
+          <label>Gebruikersnaam
+            <input type="text" id="admin-username" autocomplete="username" value="ss" required />
+          </label>
+          <label>Wachtwoord
+            <input type="password" id="admin-password" autocomplete="current-password" minlength="6" required />
+          </label>
+          <label id="confirm-password-wrap" hidden>Wachtwoord bevestigen
+            <input type="password" id="admin-password-confirm" autocomplete="new-password" minlength="6" />
           </label>
           <button class="button button-primary" type="submit" id="login-button">Inloggen</button>
         </form>
@@ -248,18 +265,20 @@
       </section>
       <section class="admin-panel" id="admin-panel" hidden>
         <div class="admin-head">
-          <div><p class="eyebrow dark"><span></span> Beheer</p><h2>Afspraken</h2></div>
+          <div><p class="eyebrow dark"><span></span> Beheer</p><h2>Inbox</h2></div>
           <button class="admin-lock" id="admin-lock" type="button">Uitloggen</button>
         </div>
         <div class="admin-stats">
+          <div><span>Nieuwe aanvragen</span><strong id="inbox-count">0</strong></div>
           <div><span>Afspraken</span><strong id="booking-count">0</strong></div>
-          <div><span>Beschikbare tijden</span><strong id="slot-count">0</strong></div>
         </div>
         <div class="admin-tabs">
-          <button class="active" type="button" data-admin-tab="bookings">Afspraken</button>
+          <button class="active" type="button" data-admin-tab="inbox">Inbox</button>
+          <button type="button" data-admin-tab="bookings">Afspraken</button>
           <button type="button" data-admin-tab="slots">Beschikbaarheid</button>
         </div>
-        <div id="admin-bookings"></div>
+        <div id="admin-inbox"></div>
+        <div id="admin-bookings" hidden></div>
         <div id="admin-slots" hidden>
           <form id="slot-form" class="slot-form">
             <label>Datum <input type="date" id="slot-date" required /></label>
