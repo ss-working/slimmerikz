@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Samen leren op de middelbare school</title>
+  <desc id="desc">Twee leerlingen werken samen aan een opdracht aan een tafel.</desc>
+  <rect width="900" height="500" fill="#d9efff"/>
+  <circle cx="740" cy="88" r="44" fill="#b9e0fb"/>
+  <path d="M0 358c164-47 272-35 429 10s293 52 471-6v138H0z" fill="#b7dcf4"/>
+  <rect x="270" y="292" width="408" height="22" rx="11" fill="#1769aa"/>
+  <path d="M310 314h18v125h-18zm315 0h18v125h-18z" fill="#15558b"/>
+  <rect x="396" y="190" width="155" height="100" rx="8" fill="#fff"/>
+  <path d="M414 214h110m-110 19h75m-75 19h93" stroke="#a8cde6" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="260" cy="199" r="53" fill="#d69a74"/>
+  <path d="M206 194c-4-46 19-73 57-73 35 0 57 27 53 68-16-9-33-22-43-38-15 22-37 36-67 43z" fill="#263f59"/>
+  <path d="M175 292c8-55 41-80 86-80 47 0 80 27 89 80v15H175z" fill="#267bb7"/>
+  <circle cx="688" cy="192" r="53" fill="#bf8261"/>
+  <path d="M635 184c5-42 27-63 59-63 34 0 56 23 55 66-24-7-42-19-55-38-14 18-31 29-59 35z" fill="#20384f"/>
+  <path d="M601 292c8-55 41-80 87-80s78 27 87 80v15H601z" fill="#f0b954"/>
+  <path d="m338 271 64 17m140-12 53-20" stroke="#d69a74" stroke-width="17" stroke-linecap="round"/>
+  <rect x="76" y="65" width="182" height="63" rx="31" fill="#fff"/>
+  <text x="167" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1769aa">Samen leren</text>
+</svg>

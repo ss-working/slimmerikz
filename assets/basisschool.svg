@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Leren in de basisschool</title>
+  <desc id="desc">Een jonge leerling oefent rekenen en lezen aan een bureau.</desc>
+  <rect width="900" height="500" fill="#e8f5ff"/>
+  <circle cx="120" cy="90" r="37" fill="#c5e6fb"/>
+  <path d="M0 386c189-45 367-26 532 6 159 31 241 17 368-23v131H0z" fill="#c9e6f8"/>
+  <rect x="198" y="311" width="500" height="22" rx="11" fill="#1769aa"/>
+  <path d="M239 332h20v112h-20zm400 0h20v112h-20z" fill="#15558b"/>
+  <rect x="465" y="212" width="153" height="87" rx="8" fill="#fff"/>
+  <text x="542" y="254" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#1769aa">3 + 4 = 7</text>
+  <path d="M490 274h105" stroke="#b8d9ef" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="376" cy="184" r="61" fill="#d69a74"/>
+  <path d="M315 179c-1-47 23-74 63-74 39 0 62 29 58 73-19-3-42-18-56-38-14 21-35 34-65 39z" fill="#674d3f"/>
+  <path d="M278 311c7-73 43-103 99-103 56 0 91 32 99 103v13H278z" fill="#57a6da"/>
+  <path d="m406 268 66 28" stroke="#d69a74" stroke-width="18" stroke-linecap="round"/>
+  <path d="m473 289 31-6" stroke="#ffcc69" stroke-width="8" stroke-linecap="round"/>
+  <rect x="112" y="74" width="174" height="64" rx="32" fill="#fff"/>
+  <text x="199" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1769aa">Stap voor stap</text>
+</svg>

@@ -15,6 +15,8 @@ De website opent vervolgens op `http://localhost:4173`.
 
 - Zakelijke, responsive homepage
 - Vakkeuze en beschikbare dag/tijd-stippen
+- Keuze tussen middelbare school (niveau/vakken) en basisschool (groep/vakken)
+- Leerlingverhaal, stockfoto's en een enkel lettertype
 - Afspraakformulier met lokale bevestiging
 - Beheer onderaan de pagina
 - Lokale opslag voor demo-afspraken, -tijdstippen en -pincode

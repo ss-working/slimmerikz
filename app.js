@@ -43,6 +43,32 @@ let selectedDate = "";
 const dateOptions = document.querySelector("#date-options");
 const timeOptions = document.querySelector("#time-options");
 const bookingForm = document.querySelector("#booking-form");
+const schoolType = document.querySelector("#school-type");
+const schoolLevel = document.querySelector("#school-level");
+const schoolSubject = document.querySelector("#school-subject");
+
+const educationOptions = {
+  "Middelbare school": {
+    levelLabel: "Niveau",
+    levels: ["Vmbo basis", "Vmbo kader", "Vmbo gemengde leerweg", "Vmbo theoretische leerweg (mavo)", "Havo", "Vwo"],
+    subjects: ["Nederlands", "Engels", "Frans", "Duits", "Spaans", "Wiskunde", "Rekenen", "Natuurkunde", "Scheikunde", "Biologie", "Natuur, leven en technologie (NLT)", "Economie", "Bedrijfseconomie", "Geschiedenis", "Aardrijkskunde", "Maatschappijleer", "Maatschappijwetenschappen", "Informatica", "Latijn", "Grieks", "Techniek", "Tekenen", "Muziek", "CKV"]
+  },
+  Basisschool: {
+    levelLabel: "Groep",
+    levels: ["Groep 1", "Groep 2", "Groep 3", "Groep 4", "Groep 5", "Groep 6", "Groep 7", "Groep 8"],
+    subjects: ["Rekenen", "Taal", "Spelling", "Schrijven", "Technisch lezen", "Begrijpend lezen", "Woordenschat", "Engels", "Wereldoriëntatie"]
+  }
+};
+
+function renderEducationOptions() {
+  const options = educationOptions[schoolType.value];
+  document.querySelector("#level-label").firstChild.textContent = `${options.levelLabel} `;
+  schoolLevel.innerHTML = options.levels.map(level => `<option value="${level}">${level}</option>`).join("");
+  schoolSubject.innerHTML = options.subjects.map(subject => `<option value="${subject}">${subject}</option>`).join("");
+}
+
+schoolType.addEventListener("change", renderEducationOptions);
+renderEducationOptions();
 
 function formatDate(dateString) {
   const date = new Date(`${dateString}T12:00:00`);
@@ -92,10 +118,10 @@ dateOptions.addEventListener("change", event => {
   renderTimes();
 });
 
-document.querySelectorAll("[data-subject]").forEach(link => {
+document.querySelectorAll("[data-school-type]").forEach(link => {
   link.addEventListener("click", () => {
-    const radio = document.querySelector(`input[name="subject"][value="${link.dataset.subject}"]`);
-    if (radio) radio.checked = true;
+    schoolType.value = link.dataset.schoolType;
+    renderEducationOptions();
   });
 });
 
@@ -112,6 +138,8 @@ bookingForm.addEventListener("submit", event => {
   }
   const booking = {
     id: crypto.randomUUID(),
+    schoolType: data.get("schoolType"),
+    level: data.get("level"),
     subject: data.get("subject"),
     date: selectedDate,
     time,
@@ -126,12 +154,13 @@ bookingForm.addEventListener("submit", event => {
   const success = document.querySelector("#booking-success");
   success.hidden = false;
   document.querySelector("#success-detail").textContent =
-    `${booking.subject} op ${formatDate(booking.date)} om ${booking.time}. Je afspraak wordt nu in het beheer overzicht opgeslagen.`;
+    `${booking.subject} (${booking.schoolType}, ${booking.level}) op ${formatDate(booking.date)} om ${booking.time}. Je afspraak wordt nu in het beheeroverzicht opgeslagen.`;
   renderAdmin();
 });
 
 document.querySelector("#new-booking").addEventListener("click", () => {
   bookingForm.reset();
+  renderEducationOptions();
   bookingForm.hidden = false;
   document.querySelector("#booking-success").hidden = true;
   renderDates();
@@ -226,7 +255,7 @@ function renderAdmin() {
         <div class="booking-row">
           <div>
             <strong>${escapeHtml(item.name)} · ${escapeHtml(item.subject)}</strong>
-            <p>${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · nieuwe aanvraag</p>
+            <p>${escapeHtml(item.schoolType || "Schooltype niet opgegeven")} · ${escapeHtml(item.level || "Niveau niet opgegeven")} · ${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · nieuwe aanvraag</p>
           </div>
           <div class="row-actions">
             <button type="button" data-confirm="${item.id}">Bevestigen</button>
@@ -244,7 +273,7 @@ function renderAdmin() {
         <div class="booking-row">
           <div>
             <strong>${escapeHtml(item.name)} · ${escapeHtml(item.subject)}</strong>
-            <p>${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · ${item.status}</p>
+            <p>${escapeHtml(item.schoolType || "Schooltype niet opgegeven")} · ${escapeHtml(item.level || "Niveau niet opgegeven")} · ${formatDate(item.date)} om ${item.time} · ${escapeHtml(item.email)} · ${item.status}</p>
           </div>
           <div class="row-actions">
             ${item.status !== "geannuleerd" ? `<button type="button" data-cancel="${item.id}">Annuleren</button>` : ""}

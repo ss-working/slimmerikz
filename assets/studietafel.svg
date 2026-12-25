@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Studeren met aandacht</title>
+  <desc id="desc">Een open boek, schriften en potloden op een rustige studietafel.</desc>
+  <rect width="900" height="700" fill="#d8edfc"/>
+  <circle cx="720" cy="135" r="72" fill="#c0e2f7"/>
+  <rect x="92" y="118" width="120" height="300" rx="18" fill="#1769aa"/>
+  <rect x="111" y="97" width="82" height="28" rx="8" fill="#559fd1"/>
+  <path d="M100 418h104v33H100z" fill="#15558b"/>
+  <rect x="235" y="246" width="539" height="250" rx="18" fill="#fdfefe" transform="rotate(-5 235 246)"/>
+  <path d="M496 244 516 492" stroke="#b9d8ed" stroke-width="8"/>
+  <path d="m287 296 158-14m-151 53 162-15m-155 54 116-11m134-24 137-13m-130 50 146-14m-139 51 108-10" stroke="#8bbddd" stroke-width="9" stroke-linecap="round"/>
+  <path d="m587 182 115 114m-99-131 115 114" stroke="#f1b857" stroke-width="15" stroke-linecap="round"/>
+  <path d="m574 190 18-34 21 22-26 28z" fill="#1769aa"/>
+  <rect x="651" y="527" width="165" height="90" rx="12" fill="#fff" transform="rotate(4 651 527)"/>
+  <path d="m681 559 98 7m-102 22 71 5" stroke="#b4d7ec" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="728" cy="366" r="35" fill="#f6c963"/>
+</svg>

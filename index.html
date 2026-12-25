@@ -84,25 +84,42 @@
           </div>
           <div class="subject-grid">
             <article class="subject-card featured">
-              <div class="subject-number">01</div>
-              <div class="subject-icon">∑</div>
-              <h3>Wiskunde</h3>
-              <p>Van basisvaardigheden tot examens: duidelijke uitleg en gerichte oefening.</p>
-              <a href="#boeken" data-subject="Wiskunde">Bekijk tijden <span>→</span></a>
+              <img class="subject-photo" src="assets/middelbare-school.svg" alt="Illustratie van leerlingen die samenwerken aan schoolwerk" loading="lazy" />
+              <div class="subject-card-content">
+                <div class="subject-number">01</div>
+                <div class="subject-icon">01—06</div>
+                <h3>Middelbare school</h3>
+                <p>Bijles op jouw niveau, van vmbo tot vwo. Kies een niveau om de vakken te bekijken.</p>
+                <details class="subject-dropdown">
+                  <summary>Bekijk niveaus en vakken <span aria-hidden="true">＋</span></summary>
+                  <div class="dropdown-content">
+                    <h4>Niveaus</h4>
+                    <p>Vmbo basis, kader, gemengde leerweg en theoretische leerweg (mavo), havo en vwo.</p>
+                    <h4>Vakken</h4>
+                    <p>Nederlands, Engels, Frans, Duits, Spaans, wiskunde, rekenen, natuurkunde, scheikunde, biologie, natuur, leven en technologie (NLT), economie, bedrijfseconomie, geschiedenis, aardrijkskunde, maatschappijleer, maatschappijwetenschappen, informatica, Latijn, Grieks, techniek, tekenen, muziek en CKV.</p>
+                  </div>
+                </details>
+                <a href="#boeken" data-school-type="Middelbare school">Plan bijles <span>→</span></a>
+              </div>
             </article>
             <article class="subject-card">
-              <div class="subject-number">02</div>
-              <div class="subject-icon">Aa</div>
-              <h3>Nederlands</h3>
-              <p>Grammatica, taalverzorging, leesvaardigheid en tekstbegrip onder de knie krijgen.</p>
-              <a href="#boeken" data-subject="Nederlands">Bekijk tijden <span>→</span></a>
-            </article>
-            <article class="subject-card">
-              <div class="subject-number">03</div>
-              <div class="subject-icon">A+</div>
-              <h3>Engels</h3>
-              <p>Meer vertrouwen in woordenschat, grammatica, lezen, luisteren en spreken.</p>
-              <a href="#boeken" data-subject="Engels">Bekijk tijden <span>→</span></a>
+              <img class="subject-photo" src="assets/basisschool.svg" alt="Illustratie van een basisschoolleerling die rekent" loading="lazy" />
+              <div class="subject-card-content">
+                <div class="subject-number">02</div>
+                <div class="subject-icon">01—08</div>
+                <h3>Basisschool</h3>
+                <p>Extra uitleg en vertrouwen voor leerlingen uit groep 1 tot en met 8.</p>
+                <details class="subject-dropdown">
+                  <summary>Bekijk groepen en vakken <span aria-hidden="true">＋</span></summary>
+                  <div class="dropdown-content">
+                    <h4>Groepen</h4>
+                    <p>Groep 1, 2, 3, 4, 5, 6, 7 en 8.</p>
+                    <h4>Vakken</h4>
+                    <p>Rekenen, taal, spelling, schrijven, technisch lezen, begrijpend lezen, woordenschat, Engels en wereldoriëntatie (onder andere aardrijkskunde, geschiedenis en natuur).</p>
+                  </div>
+                </details>
+                <a href="#boeken" data-school-type="Basisschool">Plan bijles <span>→</span></a>
+              </div>
             </article>
           </div>
         </div>
@@ -123,11 +140,20 @@
           <div class="booking-card">
             <form id="booking-form">
               <fieldset>
-                <legend>1. Kies een vak</legend>
-                <div class="subject-options">
-                  <label><input type="radio" name="subject" value="Wiskunde" checked /><span>Wiskunde</span></label>
-                  <label><input type="radio" name="subject" value="Nederlands" /><span>Nederlands</span></label>
-                  <label><input type="radio" name="subject" value="Engels" /><span>Engels</span></label>
+                <legend>1. Kies je schooltype, niveau en vak</legend>
+                <div class="form-grid select-grid">
+                  <label>Schooltype
+                    <select name="schoolType" id="school-type" required>
+                      <option value="Middelbare school">Middelbare school</option>
+                      <option value="Basisschool">Basisschool</option>
+                    </select>
+                  </label>
+                  <label id="level-label">Niveau
+                    <select name="level" id="school-level" required></select>
+                  </label>
+                  <label class="subject-select-label">Vak
+                    <select name="subject" id="school-subject" required></select>
+                  </label>
                 </div>
               </fieldset>
 
@@ -183,15 +209,16 @@
 
       <section class="section about-section" id="over">
         <div class="container about-grid">
-          <div class="portrait" aria-label="Bijles coach">
-            <div class="portrait-shape"></div>
+          <div class="portrait">
+            <img class="portrait-photo" src="assets/studietafel.svg" alt="Illustratie van boeken en schrijfmateriaal op een studietafel" loading="lazy" />
             <span class="portrait-badge">Leren met zelfvertrouwen</span>
           </div>
           <div class="about-copy">
             <p class="eyebrow dark"><span></span> Over Slimmerikz</p>
-            <h2>Persoonlijke aandacht maakt het verschil</h2>
-            <p>Bij Slimmerikz staat niet alleen het juiste antwoord centraal, maar ook het begrijpen van de stappen ernaartoe. Zo wordt leren minder frustrerend en krijgt iedere leerling meer grip op het eigen resultaat.</p>
-            <blockquote>“Samen maken we lastig weer logisch.”</blockquote>
+            <h2>Ik ben Sam, en ik help je graag verder</h2>
+            <p>Ik ben Sam, examenleerling van het Zandvliet. Ik geef nu bijna drie jaar bijles. Het begon op school, waar ik leerlingen uit de eerste en tweede klas hielp. Dat groeide verder: later kwamen daar leerlingen uit de derde en vierde klas bij.</p>
+            <p>Ook nu verwijzen docenten nog regelmatig leerlingen uit de eerste en tweede klas naar mij door. Daarnaast heb ik basisschoolleerlingen geholpen, onder andere tijdens mijn maatschappelijke stage. Inmiddels begeleid ik met plezier leerlingen van zowel de basisschool als de middelbare school.</p>
+            <blockquote>Bijles geven is iets waar ik echt plezier in heb. Ik vind het mooi als iemand de stof ineens begrijpt en met meer vertrouwen verder kan.</blockquote>
             <a class="text-link" href="#boeken">Plan een kennismaking <span>→</span></a>
           </div>
         </div>
